@@ -1,18 +1,17 @@
 name: Denní tapeta
 
 on:
+  # The main start is a server that sends workflow_dispatch every night at
+  # 00:30 Prague time. GitHub's schedule triggers are best-effort and start
+  # hours late, so they serve only as the fallback if the server misses a night.
+  # The "already published today?" check below makes every later run a no-op.
   schedule:
-    # GitHub Actions schedule triggers are best-effort and can be delayed by
-    # hours (or dropped entirely) under platform load, so we run twice:
-    # a main nightly slot and a backup a few hours later. The "already
-    # published today?" check below makes the backup a no-op when the main
-    # run actually succeeded (just late).
     # The timezone key makes GitHub follow Prague time across DST changes.
-    - cron: "30 0 * * *"    # 00:30 v Praze — hlavní běh
+    - cron: "30 0 * * *"    # 00:30 v Praze — záloha za server
       timezone: "Europe/Prague"
     - cron: "30 5 * * *"    # 05:30 v Praze — záložní běh
       timezone: "Europe/Prague"
-  workflow_dispatch: {}     # tlačítko pro ruční spuštění
+  workflow_dispatch: {}     # hlavní start: server v 00:30; také ruční spuštění
 
 permissions:
   contents: write
