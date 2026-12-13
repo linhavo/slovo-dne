@@ -9,8 +9,6 @@ on:
     # The timezone key makes GitHub follow Prague time across DST changes.
     - cron: "30 0 * * *"    # 00:30 v Praze — záloha za server
       timezone: "Europe/Prague"
-    - cron: "30 5 * * *"    # 05:30 v Praze — záložní běh
-      timezone: "Europe/Prague"
   workflow_dispatch: {}     # hlavní start: server v 00:30; také ruční spuštění
 
 permissions:
@@ -34,7 +32,7 @@ jobs:
         id: check
         run: |
           # Keyed on the Prague date, the same date the image renders, so the
-          # 00:30 run and the 05:30 backup share one key per Prague day.
+          # server start and the scheduled fallback share one key per Prague day.
           TODAY=$(TZ=Europe/Prague date +%F)
           if git log -20 --format=%s | grep -qx "tapeta $TODAY"; then
             echo "Already published for $TODAY, skipping."
