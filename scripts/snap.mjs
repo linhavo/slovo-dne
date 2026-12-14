@@ -36,6 +36,7 @@ for (const s of shots) {
   const page = await browser.newPage({
     viewport: { width: s.width, height: s.height },
     deviceScaleFactor: s.scale,
+    timezoneId: "Europe/Prague", // the CI runner is on UTC, where 00:30 in Prague is still yesterday
   });
 
   let url = baseUrl + "&mode=" + s.mode;
